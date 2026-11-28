@@ -1,0 +1,109 @@
+MARKET PULSE — Système opérationnel multi-marchés
+==================================================
+
+Zone : Afrique de l'Ouest
+Produits : Riz · Cacao · Café Arabica · Coton
+Pays cibles : Bénin, Côte d'Ivoire, Ghana, Sénégal, Togo
+
+────────────────────────────────────
+VOIR LE PROTOTYPE (aucune install)
+────────────────────────────────────
+  Ouvrir : web/Market_Pulse.html
+
+────────────────────────────────────
+PIPELINE
+────────────────────────────────────
+  pip install -r requirements.txt
+  python run_pulse.py --update          # riz (défaut)
+  python run_pulse.py --product cacao
+  streamlit run app.py
+
+────────────────────────────────────
+CALIBRAGE (walk-forward, données Pink Sheet)
+────────────────────────────────────
+  Riz     : bat le naïf (Brier 0.252 vs 0.256)
+  Cacao   : bat le naïf (Brier 0.248 vs 0.252)
+  Café    : bat le naïf (Brier 0.246 vs 0.254)
+  Coton   : bat le naïf (Brier 0.243 vs 0.254)
+
+  Historique utilisé : jusqu'à 802 mois par produit.
+
+────────────────────────────────────
+DONNÉES
+────────────────────────────────────
+  • World Bank Pink Sheet (prix de référence)
+  • BCE EUR/USD → conversion FCFA
+  • Comtrade (quand API dispo)
+  • Snapshots + score_history pour calibration continue
+
+────────────────────────────────────
+LIMITES
+────────────────────────────────────
+  Probabilités encore exploratoires.
+  Pas de fret / CFR portuaire.
+  Outil de veille, pas de recommandation d'achat.
+
+────────────────────────────────────
+FRET (proxy Asie → Cotonou)
+────────────────────────────────────
+  from market_pulse.sources.freight import get_freight_context, save_manual_observation
+  get_freight_context("cotonou")     # fourchette indicative
+  save_manual_observation(3400, "cotonou", "devis transporteur")
+
+  Fichier : data/freight_proxy.csv (série manuelle)
+  Il n'y a pas d'API gratuite fiable Shanghai→Cotonou : on utilise
+  des fourchettes de référence + observations manuelles (devis).
+
+────────────────────────────────────
+ENVOI AUTO DU RAPPORT
+────────────────────────────────────
+  python send_report.py
+
+  Email : définir MARKET_PULSE_SMTP_* et MARKET_PULSE_MAIL_TO
+  Webhook Slack/Discord : MARKET_PULSE_WEBHOOK_URL
+  Sinon : copie dans outbox/
+
+  Cron exemple (lundi 7h) :
+  0 7 * * 1 cd /chemin/market_pulse && python run_pulse.py --update && python send_report.py
+
+────────────────────────────────────
+CALIBRATION CONTINUE
+────────────────────────────────────
+  python -c "from market_pulse.calibration import run_calibration_check; print(run_calibration_check('riz'))"
+  Après 12–20 scores hebdo appariés aux prix, ajuster les poids.
+
+────────────────────────────────────
+DECISION ENGINE (import / export)
+────────────────────────────────────
+  python run_pulse.py --mode import   # défaut
+  python run_pulse.py --mode export --port lagos
+  Résultat : result["decision"] = {action, message, risk}
+  Le fret (composante "logistics") entre dans le score dès que
+  data/freight_proxy.csv contient au moins 2 observations.
+
+────────────────────────────────────
+VALIDATION DES DÉCISIONS (backtest walk-forward)
+────────────────────────────────────
+  python -m market_pulse.validation   → data/validation_report.json
+  Test : rendement réalisé à +3 mois quand "secure_volume" se déclenche
+  vs le reste du temps (1960-2026, IC95 % bootstrap par blocs).
+
+  Résultat : signal de momentum positif sur les 4 produits, mais FAIBLE.
+    Café, coton : effet stable sur les deux moitiés de l'historique (≈ +3 pts / 3 mois).
+    Riz, cacao  : non significatif, s'inverse sur la 2e moitié → fiabilité "faible".
+  Les seuils (75/60) restent des hypothèses ; les décisions affichent leur fiabilité.
+  Correction appliquée : la volatilité amplifie désormais la direction du
+  momentum au lieu de pousser la tension dans les deux sens.
+
+────────────────────────────────────
+PRODUITS (python run_pulse.py --product X)
+────────────────────────────────────
+  riz, cacao, cafe, coton  : Pink Sheet automatique
+  sucre_ic45  : proxy sucre brut mondial (≠ prix IC45). Idéal : saisir les
+                cotations IC45 dans data/sucre_ic45_manual_monthly.csv (month,price)
+  petrole (Brent), or : Alpha Vantage (data/<produit>_alphavantage_monthly.csv).
+                Mise à jour auto : définir ALPHAVANTAGE_API_KEY (clé gratuite), puis
+                run_pulse.py --update --product petrole|or   (module NON testé en réseau réel).
+                Backtest : pétrole = signal inversé, or = aucun effet → fiabilité "faible".
+  Acheteurs (mode export) : pistes qualitatives dans market_pulse/buyers.py,
+  à valider avec ITC Trade Map / Comtrade.

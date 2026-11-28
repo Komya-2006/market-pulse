@@ -1,0 +1,32 @@
+name: Mise à jour Market Pulse
+on:
+  schedule: [{cron: "0 6 * * 1"}]   # chaque lundi 06:00 UTC
+  workflow_dispatch: {}              # bouton « Run workflow » pour lancer à la main
+permissions: {contents: write, pages: write, id-token: write}
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment: {name: github-pages, url: "${{ steps.deploy.outputs.page_url }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - name: Clé Alpha Vantage (secret du dépôt ALPHAVANTAGE_API_KEY)
+        run: echo "ALPHAVANTAGE_API_KEY=${{ secrets.ALPHAVANTAGE_API_KEY }}" >> $GITHUB_ENV
+      - name: Télécharger les données (échoue si une source casse)
+        env:
+          WORLD_BANK_PINK_SHEET_URL: ${{ vars.WORLD_BANK_PINK_SHEET_URL }}
+        run: |
+          for p in riz cacao cafe coton petrole or; do python run_pulse.py --update --strict --product $p; done
+      - run: python build_dashboard.py
+      - name: Archiver les données
+        run: |
+          git config user.name "market-pulse-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data web && (git commit -m "MAJ données $(date -u +%F)" && git push) || true
+      - uses: actions/configure-pages@v5
+      - run: mkdir _site && cp web/Market_Pulse.html _site/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: _site}
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Market Pulse – Veille marchés Afrique de l’Ouest</title>
+<style>
+:root{--bg:#f4f6f9;--sf:#fff;--ink:#14202e;--mu:#52606f;--ln:#d9dfe7;--ac:#1b4f8a;--up:#b3261e;--dn:#146c43;--wn:#8a5a00;--wnb:#fff4dc;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1621;--sf:#162232;--ink:#e8eef5;--mu:#9fb0c2;--ln:#2a3a4e;--ac:#6fa8e8;--up:#ff8a80;--dn:#6fd4a0;--wn:#f2c36b;--wnb:#2b2412;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-variant-numeric:tabular-nums}
+.w{max-width:1080px;margin:0 auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;border-bottom:2px solid var(--ac);padding-bottom:10px}
+h1{font-size:19px;margin:0;letter-spacing:.2px}h1 small{display:block;font-weight:400;color:var(--mu);font-size:12.5px}
+.meta{color:var(--mu);font-size:12.5px}
+nav{display:flex;gap:6px;overflow-x:auto;margin:14px 0 8px;padding-bottom:4px}
+button{font:inherit;cursor:pointer}
+.tab,.seg button{border:1px solid var(--ln);background:var(--sf);color:var(--ink);padding:8px 14px;border-radius:6px;white-space:nowrap;min-height:40px}
+.tab[aria-selected=true],.seg button[aria-pressed=true]{background:var(--ac);color:#fff;border-color:var(--ac)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.seg{display:flex}.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0;border-left:0}
+.g{display:grid;gap:12px;grid-template-columns:repeat(12,1fr)}
+.c{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:16px;grid-column:span 12}
+@media(min-width:820px){.s4{grid-column:span 4}.s8{grid-column:span 8}.s6{grid-column:span 6}}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--mu);margin:0 0 10px;font-weight:600}
+.big{font-size:34px;font-weight:650;line-height:1.1}.sub{color:var(--mu);font-size:13px}
+.dec{border-left:6px solid var(--ac)}.act{font-size:21px;font-weight:650;margin:2px 0 4px}
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12.5px;font-weight:600;border:1px solid currentColor}
+.rel-faible,.rel-non{color:var(--wn);background:var(--wnb)}.rel-moyenne{color:var(--ac)}
+.pr{display:grid;grid-template-columns:78px 1fr 44px;gap:8px;align-items:center;margin:7px 0;font-size:13.5px}
+.tr{height:10px;background:var(--ln);border-radius:5px;overflow:hidden}.tr i{display:block;height:100%;background:var(--ac)}
+ul{margin:0;padding-left:18px}li{margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--ln)}th{color:var(--mu);font-weight:600;font-size:12px}
+.warn{background:var(--wnb);color:var(--wn);border-radius:6px;padding:10px 12px;font-size:13px}
+svg{width:100%;height:auto;display:block}.ax{fill:var(--mu);font-size:11px}
+footer{color:var(--mu);font-size:12px;margin:16px 0 8px;border-top:1px solid var(--ln);padding-top:10px}
+@media print{body{background:#fff}.tab,.seg{display:none}}
+</style></head><body><div class="w">
+<header><h1>Market Pulse<small>Veille marchés · Afrique de l’Ouest · Bénin</small></h1><div class="meta" id="gen"></div></header>
+<nav id="tabs" role="tablist" aria-label="Produits"></nav>
+<main id="app" aria-live="polite"></main>
+<footer>Outil de veille exploratoire : scores et probabilités non calibrés, ne constituent pas une recommandation d’achat ou de vente. Prix de référence internationaux (World Bank Pink Sheet, Alpha Vantage), hors fret, droits et marges. Dates ISO 8601 ; devises en USD sauf mention.</footer>
+</div>
+<script>
+const D=/*DATA*/null,P=D.products,AL={secure_volume:"Sécuriser une partie des volumes",wait:"Attendre",monitor:"Surveiller",search_buyers:"Chercher activement des acheteurs",hold:"Conserver les stocks",sell_progressively:"Écouler progressivement"};
+const ST={equilibre:"Équilibre",tension:"Tension haussière",detente:"Détente baissière"};
+let cur=Object.keys(P).find(k=>P[k].status==="ok"),mode=null;
+const $=s=>document.querySelector(s),f=(n,d=2)=>Number(n).toLocaleString("fr-FR",{minimumFractionDigits:d,maximumFractionDigits:d});
+$("#gen").textContent="Données au "+D.generated;
+function tabs(){$("#tabs").innerHTML=Object.keys(P).map(k=>`<button class="tab" role="tab" aria-selected="${k===cur}" data-k="${k}">${P[k].label}</button>`).join("");
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{cur=b.dataset.k;mode=null;tabs();draw()})}
+function chart(p){const W=640,H=240,m={l:46,r:10,t:10,b:26},h=p.horizon,n=p.prices.length,N=n+h,
+ q=p.monthly,all=p.prices.concat(...Object.values(q).map(a=>[a[0],a[4]])),lo=Math.min(...all),hi=Math.max(...all),pad=(hi-lo)*.08,
+ X=i=>m.l+i*(W-m.l-m.r)/(N-1),Y=v=>m.t+(1-(v-lo+pad)/(hi-lo+2*pad))*(H-m.t-m.b),
+ line=a=>a.map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1)).join(""),
+ last=p.prices[n-1],ms=Object.keys(q).sort(),
+ band=(a,b)=>{let u=[[n-1,last]],d=[[n-1,last]];ms.forEach((k,i)=>{u.push([n+i,q[k][b]]);d.push([n+i,q[k][a]])});return "M"+u.concat(d.reverse()).map(([i,v])=>X(i).toFixed(1)+" "+Y(v).toFixed(1)).join("L")+"Z"},
+ med=[last].concat(ms.map(k=>q[k][2])),
+ ticks=[0,1,2,3].map(i=>lo+(hi-lo)*i/3);
+return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Historique des prix et fourchette simulée à ${h} mois">
+${ticks.map(v=>`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--ln)"/><text class="ax" x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${f(v,v>100?0:2)}</text>`).join("")}
+<path d="${band(0,4)}" fill="var(--ac)" opacity=".13"/><path d="${band(1,3)}" fill="var(--ac)" opacity=".22"/>
+<path d="${line(p.prices)}" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<path d="M${med.map((v,i)=>X(n-1+i).toFixed(1)+" "+Y(v).toFixed(1)).join("L")}" fill="none" stroke="var(--ac)" stroke-width="2" stroke-dasharray="5 4"/>
+<text class="ax" x="${m.l}" y="${H-6}">${p.dates[0]}</text><text class="ax" x="${X(n-1)}" y="${H-6}" text-anchor="middle">${p.dates[n-1]}</text><text class="ax" x="${W-m.r}" y="${H-6}" text-anchor="end">+${h} mois</text></svg>`}
+function draw(){const p=P[cur],a=$("#app");mode=mode||p.default_mode;
+if(p.status!=="ok"){a.innerHTML=`<div class="c"><h2>${p.label}</h2><div class="warn"><b>Données indisponibles.</b> ${p.message}</div></div>`;return}
+const d=p.decisions[mode],pr=p.probs,rel=d.reliability,rc=rel==="moyenne"?"moyenne":rel==="faible"?"faible":"non",
+b=p.buyers&&p.buyers.length&&mode==="export"?`<div class="c s6"><h2>Marchés acheteurs potentiels</h2><table><tr><th>Pays</th><th>Rôle</th><th>Priorité</th></tr>${p.buyers.map(x=>`<tr><td>${x.country}</td><td>${x.role}</td><td>${x.tier}</td></tr>`).join("")}</table><p class="sub">Pistes qualitatives à valider (ITC Trade Map, Comtrade).</p></div>`:"";
+a.innerHTML=`<div class="bar"><div class="sub">${p.unit} · Source : ${p.source}${p.proxy?" — <b>proxy, pas le prix IC45</b>":""}</div>
+<div class="seg" role="group" aria-label="Point de vue"><button aria-pressed="${mode==="import"}" data-m="import">Importateur</button><button aria-pressed="${mode==="export"}" data-m="export">Exportateur</button></div></div>
+<div class="g">
+<section class="c s4 dec"><h2>Décision (${mode==="import"?"import":"export"})</h2><div class="act">${AL[d.action]||d.action}</div><div class="sub">${d.message}</div>
+<p><span class="badge rel-${rc}">Fiabilité du signal : ${rel}</span></p><div class="sub">${d.reliability_note}</div></section>
+<section class="c s4"><h2>Score Market Pulse</h2><div class="big">${f(p.score,0)}<span class="sub"> / 100</span></div><div class="sub">${ST[p.state]}</div>
+<div class="tr" style="margin-top:12px" role="img" aria-label="Score ${f(p.score,0)} sur 100"><i style="width:${p.score}%"></i></div><div class="sub" style="margin-top:6px">P(hausse à ${p.horizon} mois) : ${f(p.p_up*100,0)} %</div></section>
+<section class="c s4"><h2>Régimes (probabilités exploratoires)</h2>${["tension","equilibre","detente"].map(s=>`<div class="pr"><span>${ST[s].split(" ")[0]}</span><div class="tr"><i style="width:${pr[s]*100}%"></i></div><b>${f(pr[s]*100,0)} %</b></div>`).join("")}</section>
+<section class="c s8"><h2>Prix et fourchette simulée</h2>${chart(p)}<div class="sub">Ligne pleine : historique · pointillé : médiane · bandes : P25–P75 et P10–P90.</div></section>
+<section class="c s4"><h2>Signaux dominants</h2><ul>${p.drivers.length?p.drivers.map(x=>`<li>${x.replace(/^•\s*/,"")}</li>`).join(""):"<li>Aucun signal marqué.</li>"}</ul></section>
+${b}<section class="c ${b?"s6":""}"><h2>Avertissements</h2><div class="warn"><ul>${p.warnings.map(w=>`<li>${w}</li>`).join("")}</ul></div></section></div>`;
+document.querySelectorAll(".seg button").forEach(x=>x.onclick=()=>{mode=x.dataset.m;draw()})}
+tabs();draw();
+</script></body></html>
