@@ -1,0 +1,57 @@
+{
+ "product": "cacao",
+ "hs": "1801",
+ "flow": "imports",
+ "year": 2024,
+ "source": "UN Comtrade (API publique preview), consulté le 2026-11-28",
+ "ranking": [
+  {
+   "country": "Pays-Bas",
+   "value_usd": 4265789228.487
+  },
+  {
+   "country": "Malaisie",
+   "value_usd": 3297864065.958
+  },
+  {
+   "country": "Allemagne",
+   "value_usd": 1608261164.522
+  },
+  {
+   "country": "Belgique",
+   "value_usd": 751612534.226
+  },
+  {
+   "country": "Singapour",
+   "value_usd": 625498924.364
+  },
+  {
+   "country": "Italie",
+   "value_usd": 558373398.636
+  },
+  {
+   "country": "Espagne",
+   "value_usd": 538209847.038
+  },
+  {
+   "country": "Turquie",
+   "value_usd": 497059805
+  },
+  {
+   "country": "Japon",
+   "value_usd": 214963795.011
+  },
+  {
+   "country": "Mexique",
+   "value_usd": 100066807
+  },
+  {
+   "country": "Chine",
+   "value_usd": 72340724
+  },
+  {
+   "country": "Pologne",
+   "value_usd": 61723564
+  }
+ ]
+}
