@@ -22,9 +22,11 @@ def fetch_trade(product="riz", country="benin", flow="M", years=range(2018, 2026
     return parse_comtrade(r.json())
 
 
-# Classement des importateurs mondiaux (partenaires "World").
+# Classement des importateurs mondiaux (partenaire "World").
+# NB : l'API publique tronque les grosses réponses ; recharger via le pipeline si besoin.
 def fetch_importers_ranking(product="cacao", year=2024, top=15, timeout=60):
     import requests
+    import datetime as _dt
     params = {"cmdCode": HS[product], "flowCode": "M", "period": str(year), "partnerCode": 0,
               "partner2Code": 0, "frequency": "A"}
     headers = {}
@@ -38,4 +40,4 @@ def fetch_importers_ranking(product="cacao", year=2024, top=15, timeout=60):
             rows.append({"country": d["reporterDesc"], "value_usd": float(d["primaryValue"])})
     rows.sort(key=lambda x: -x["value_usd"])
     return {"product": product, "year": year, "source": "UN Comtrade (API publique)",
-            "fetched": __import__("datetime").date.today().isoformat(), "ranking": rows[:top]}
+            "fetched": _dt.date.today().isoformat(), "ranking": rows[:top]}

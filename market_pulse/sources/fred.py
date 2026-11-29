@@ -1,25 +1,30 @@
-"""FRED (St. Louis Fed) : prix mensuels réels, fallback sans clé Alpha Vantage.
-Séries : PCOCOUSDM (cacao, USD/t), PCOFFOTMUSDM (café, cents/lb), PCOTTINDUSDM (coton, cents/lb),
-POILBRETEUSDM (Brent, USD/bbl), PGOLDUSDM (or, USD/t oz). Téléchargement : fredgraph.csv (sans clé).
+"""FRED (St. Louis Fed) : prix mensuels réels (séries FMI), fallback sans clé.
+Téléchargement : fredgraph.csv (sans clé). Unités converties en unité métier.
 """
 import io
-import datetime as dt
 
 import pandas as pd
 
-FRED_SERIES = {
-    "cacao":   ("PCOCOUSDM", "usd_t"),
-    "cafe":    ("PCOFFOTMUSDM", "cents_lb"),
-    "coton":   ("PCOTTINDUSDM", "cents_lb"),
-    "petrole": ("POILBRETEUSDM", "usd_bbl"),
-    "or":      ("PGOLDUSDM", "usd_oz"),
-}
 LB_PER_KG = 0.45359237
 URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}"
 
+FRED_SERIES = {
+    # produit: (series_id, unité brute)
+    "cacao":       ("PCOCOUSDM", "usd_t"),
+    "cafe":        ("PCOFFOTMUSDM", "cents_lb"),
+    "coton":       ("PCOTTINDUSDM", "cents_lb"),
+    "ble":         ("PWHEAMTUSDM", "usd_t"),
+    "soja":        ("PSOYBUSDM", "usd_t"),
+    "arachide":    ("PGNUTSUSDM", "usd_t"),
+    "huile_palme": ("PPOILUSDM", "usd_t"),
+    "huile_soja":  ("PSOILUSDM", "usd_t"),
+    "sucre":       ("PSUGAISAUSDM", "cents_lb"),
+    "poulet":      ("PPOULTUSDM", "cents_kg"),
+}
+
 
 def parse_fred_csv(text: str) -> pd.Series:
-    """Parse un CSV FRED (colonnes DATE, <SID> ; valeurs '.' = manquantes)."""
+    """Parse un CSV FRED (colonnes observation_date, <SID> ; '.' = manquant)."""
     df = pd.read_csv(io.StringIO(text))
     df.columns = ["date", "value"]
     df = df[df["value"] != "."]
@@ -29,13 +34,15 @@ def parse_fred_csv(text: str) -> pd.Series:
 
 
 def to_usd_kg(s: pd.Series, unit: str) -> pd.Series:
-    """Convertit en USD/kg (unité du produit)."""
+    """Convertit l'unité brute FRED en unité métier (USD/kg ou conservée)."""
     if unit == "usd_t":
         return s / 1000.0
-    if unit == "cents_lb":
-        return s * 0.01 / LB_PER_KG
+    if unit in ("cents_lb", "cents_kg"):
+        if unit == "cents_lb":
+            return s * 0.01 / LB_PER_KG
+        return s * 0.01
     if unit in ("usd_bbl", "usd_oz"):
-        return s  # unité métier conservée
+        return s
     raise ValueError(f"unité inconnue : {unit}")
 
 

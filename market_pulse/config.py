@@ -65,16 +65,33 @@ SIGNAL_RELIABILITY = {
 }
 DEFAULT_RELIABILITY = ("non évaluée", "Pas d'historique suffisant pour valider ce signal. Usage indicatif seulement.")
 
-# --- Coût rendu à Cotonou (veille) : HYPOTHÈSES à confirmer par devis et lignes tarifaires ---
-LANDED_COST = {
-    "riz": {
-        "duty_rate": 0.10,  # TEC CEDEAO, à confirmer
-        "tonnes_per_feu": 26,
-        "freight_usd_feu": {"low": 1800.0, "mid": 3200.0, "high": 4900.0},
-        "fx_sensitivity": 0.05,
-        "note": "FOB riz Thaï 5% (Pink Sheet). Fret : fourchette 1800-4900 USD/FEU sur 26 t. Droits : TEC CEDEAO 10% (à confirmer). Hors frais portuaires, transit et TVA.",
-    },
+# --- Pays couverts (coût rendu) : mêmes hypothèses de fret régional, ports différents ---
+COUNTRIES = {
+    "benin":        {"name": "Bénin", "port": "Cotonou", "currency": "FCFA (XOF)", "duty_rate": 0.10, "fx": "BCE (EUR/USD -> XOF)"},
+    "togo":         {"name": "Togo", "port": "Lomé", "currency": "FCFA (XOF)", "duty_rate": 0.10, "fx": "BCE (EUR/USD -> XOF)"},
+    "senegal":      {"name": "Sénégal", "port": "Dakar", "currency": "FCFA (XOF)", "duty_rate": 0.10, "fx": "BCE (EUR/USD -> XOF)"},
+    "cote_divoire": {"name": "Côte d'Ivoire", "port": "Abidjan", "currency": "FCFA (XOF)", "duty_rate": 0.10, "fx": "BCE (EUR/USD -> XOF)"},
+    "cameroun":     {"name": "Cameroun", "port": "Douala", "currency": "FCFA (XAF)", "duty_rate": 0.10, "fx": "BCE (EUR/USD -> XAF, même parité)"},
+    "ghana":        {"name": "Ghana", "port": "Tema", "currency": "Cedi (GHS)", "duty_rate": 0.10, "fx": None},
+    "nigeria":      {"name": "Nigéria", "port": "Lagos (Apapa)", "currency": "Naira (NGN)", "duty_rate": 0.10, "fx": None},
 }
-# Produits dont la décision est masquée (signal non validé) : veille seule.
+# Ghana/Nigéria : pas de source de change gratuite vérifiée -> montants en USD/t seulement.
+
+# --- Coût rendu : HYPOTHÈSES à confirmer par devis et lignes tarifaires ---
+_FREIGHT_USD_FEU = {"low": 1800.0, "mid": 3200.0, "high": 4900.0}
+LANDED_COST = {
+    "riz": {"duty_rate": 0.10, "tonnes_per_feu": 26,
+            "note": "FOB riz Thaï 5% (Pink Sheet). Fret 1800-4900 USD/FEU sur 26 t. TEC CEDEAO 10% (à confirmer)."},
+    "ble": {"duty_rate": 0.10, "tonnes_per_feu": 26,
+            "note": "FOB blé US HRW (FMI/FRED). Fret conteneur, à confirmer (blé souvent en vrac : borne haute)."},
+    "sucre": {"duty_rate": 0.10, "tonnes_per_feu": 26,
+              "note": "FOB sucre brut n°11 monde (FMI/FRED). TEC CEDEAO 10% (à confirmer)."},
+    "huile_palme": {"duty_rate": 0.10, "tonnes_per_feu": 26,
+                    "note": "FOB huile de palme (FMI/FRED). TEC CEDEAO 10% (à confirmer)."},
+    "huile_soja": {"duty_rate": 0.10, "tonnes_per_feu": 26,
+                   "note": "FOB huile de soja (FMI/FRED). TEC CEDEAO 10% (à confirmer)."},
+    "poulet": {"duty_rate": 0.10, "tonnes_per_feu": 26,
+               "note": "FOB poulet congelé (FMI/FRED). Conteneur réfrigéré : fret réel souvent supérieur. À confirmer."},
+}
 MASKED_DECISIONS = ("petrole", "or")
 VEILLE_NOTE = "Market Pulse est un outil de veille : il indique le coût rendu, ce qui a changé et ce qui est à surveiller. Il ne prédit pas les prix."

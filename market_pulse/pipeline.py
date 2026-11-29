@@ -282,11 +282,12 @@ def fetch_and_store_fred(product: str) -> "pd.Series":
     return fred_fetch(product, DATA_DIR)
 
 
-def attach_landed_cost(report: dict, product: str) -> dict:
-    """Ajoute le coût rendu estimé à Cotonou (si le produit est configuré)."""
+def attach_landed_cost(report: dict, product: str, country: str = "benin") -> dict:
+    """Ajoute le coût rendu estimé (par défaut Cotonou ; 7 pays disponibles)."""
     from .landed_cost import compute_landed_cost
     landed = compute_landed_cost(product,
                                  fob_usd_t=report.get("last_price_usd_mt"),
+                                 country=country,
                                  usd_xof=report.get("usd_xof"))
     if landed:
         report["landed"] = landed

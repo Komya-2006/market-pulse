@@ -1,19 +1,23 @@
-# Market Pulse — veille des coûts rendus (Afrique de l'Ouest)
+# Market Pulse — veille des coûts rendus (7 pays, 13 produits)
 
-Outil de veille des prix de matières premières pour un négociant basé au Bénin.
-**C'est une veille, pas une prédiction** : il indique le coût rendu estimé à Cotonou,
-ce qui a changé ce mois-ci et ce qui est à surveiller. Il ne dit pas « le prix va monter de X % ».
+Outil de veille des prix de matières premières pour des négociants en Afrique de l'Ouest
+(Bénin, Togo, Sénégal, Côte d'Ivoire, Cameroun, Ghana, Nigéria).
+**C'est une veille, pas une prédiction** : coût rendu estimé, ce qui a changé, ce qui est à surveiller.
 
-## Données (réelles uniquement)
-- Prix FOB : World Bank Pink Sheet (riz Thaï 5%, cacao, café, coton) — vérifiés.
-- Fallback cacao/café/coton : FRED (St. Louis Fed), sans clé.
-- Change : EUR/USD BCE (Frankfurter) → USD/XOF.
-- Pétrole et or : sources US (Alpha Vantage) exclues (données incohérentes). En attente d'une source vérifiée : le moteur répond `insufficient_data`, aucun chiffre inventé.
-- Classement acheteurs : UN Comtrade (API publique, chiffres réels).
+## Produits (13)
+- **Import** : riz Thaï 5%, blé US HRW, sucre brut n°11, huile de palme, huile de soja, poulet congelé (+ pétrole et urée/DAP configurés, données en attente de source vérifiée).
+- **Export** : cacao, café Arabica, coton, arachide, soja (+ or : en attente).
+- Pétrole et or (MASKED_DECISIONS) : veille seule, aucune décision produite.
 
-## Coût rendu (import riz)
-FOB + fret océan (1800–4900 USD/FEU, 26 t) + TEC CEDEAO 10% (à confirmer) = **614–745 USD/t**
-selon fourchette, ±5% sur le change pour la fourchette FCFA. Hypothèses dans `market_pulse/config.py` (`LANDED_COST`).
+## Sources (réelles uniquement)
+- Pink Sheet Banque mondiale (riz, cacao, café, coton, urée, DAP) — vérifiés.
+- FRED/FMI sans clé : blé, sucre, huiles, poulet, arachide, soja (fredgraph.csv).
+- Change : EUR/USD BCE (Frankfurter) → FCFA (parité XOF/XAF 655,957). Ghana/Nigéria : USD/t seulement (pas de source gratuite vérifiée).
+- Acheteurs : UN Comtrade (API publique).
+
+## Coût rendu
+FOB + fret (1800–4900 USD/FEU, 26 t, fourchette régionale commune) + TEC CEDEAO 10% (à confirmer),
+±5% sur le change pour la fourchette FCFA. Config : `config.LANDED_COST` et `config.COUNTRIES`.
 
 ## Usage
 ```bash
@@ -22,11 +26,6 @@ python run_pulse.py --offline --product riz --mode import
 python -m unittest discover -s tests -v
 ```
 
-## Décisions
-Les actions (sécuriser / attendre / surveiller...) sont exploratoires, non calibrées.
-Pour pétrole et or (`MASKED_DECISIONS`) : veille seule, aucune décision n'est produite.
-Fiabilité de chaque signal dans `market_pulse/config.py` (`SIGNAL_RELIABILITY`), issue du backtest.
-
 ## Automatisation
 - `.github/workflows/tests.yml` : tests à chaque push.
-- `.github/workflows/update.yml` : mise à jour hebdomadaire des données + GitHub Pages (à activer).
+- `.github/workflows/update.yml` : mise à jour des données + Pages (à activer).
