@@ -1,0 +1,51 @@
+{
+ "benin": {
+  "name": "Bénin",
+  "port": "Cotonou",
+  "currency": "FCFA (XOF)",
+  "duty": 0.1,
+  "fx": "BCE (EUR/USD → XOF)"
+ },
+ "togo": {
+  "name": "Togo",
+  "port": "Lomé",
+  "currency": "FCFA (XOF)",
+  "duty": 0.1,
+  "fx": "BCE (EUR/USD → XOF)"
+ },
+ "senegal": {
+  "name": "Sénégal",
+  "port": "Dakar",
+  "currency": "FCFA (XOF)",
+  "duty": 0.1,
+  "fx": "BCE (EUR/USD → XOF)"
+ },
+ "cote_divoire": {
+  "name": "Côte d'Ivoire",
+  "port": "Abidjan",
+  "currency": "FCFA (XOF)",
+  "duty": 0.1,
+  "fx": "BCE (EUR/USD → XOF)"
+ },
+ "cameroun": {
+  "name": "Cameroun",
+  "port": "Douala",
+  "currency": "FCFA (XAF)",
+  "duty": 0.1,
+  "fx": "BCE (EUR/USD → XAF, même parité)"
+ },
+ "ghana": {
+  "name": "Ghana",
+  "port": "Tema",
+  "currency": "Cedi (GHS)",
+  "duty": 0.1,
+  "fx": null
+ },
+ "nigeria": {
+  "name": "Nigéria",
+  "port": "Lagos (Apapa)",
+  "currency": "Naira (NGN)",
+  "duty": 0.1,
+  "fx": null
+ }
+}
