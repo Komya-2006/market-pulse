@@ -1,0 +1,55 @@
+{
+ "product": "soja",
+ "year": 2024,
+ "source": "UN Comtrade (API publique) - principaux importateurs suivis, liste non exhaustive",
+ "ranking": [
+  {
+   "country": "Chine",
+   "value_usd": 52726095824
+  },
+  {
+   "country": "Argentine",
+   "value_usd": 3230408624.64
+  },
+  {
+   "country": "Égypte",
+   "value_usd": 1988949347.674
+  },
+  {
+   "country": "Thaïlande",
+   "value_usd": 1929315236.375
+  },
+  {
+   "country": "Japon",
+   "value_usd": 1900054687.467
+  },
+  {
+   "country": "Allemagne",
+   "value_usd": 1775969147.744
+  },
+  {
+   "country": "Turquie",
+   "value_usd": 1765972083
+  },
+  {
+   "country": "Espagne",
+   "value_usd": 1660425591.055
+  },
+  {
+   "country": "Mexique",
+   "value_usd": 1641941054
+  },
+  {
+   "country": "Indonésie",
+   "value_usd": 1402582262
+  },
+  {
+   "country": "Italie",
+   "value_usd": 1227418156.854
+  },
+  {
+   "country": "Pays-Bas",
+   "value_usd": 1194891556.804
+  }
+ ]
+}

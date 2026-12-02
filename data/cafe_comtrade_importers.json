@@ -1,0 +1,55 @@
+{
+ "product": "cafe",
+ "year": 2024,
+ "source": "UN Comtrade (API publique) - principaux importateurs suivis, liste non exhaustive",
+ "ranking": [
+  {
+   "country": "États-Unis",
+   "value_usd": 8991203537
+  },
+  {
+   "country": "Allemagne",
+   "value_usd": 5643442631.181
+  },
+  {
+   "country": "Italie",
+   "value_usd": 3112607608.601
+  },
+  {
+   "country": "Canada",
+   "value_usd": 1895524329.63
+  },
+  {
+   "country": "Espagne",
+   "value_usd": 1791555468.76
+  },
+  {
+   "country": "Japon",
+   "value_usd": 1714414412.724
+  },
+  {
+   "country": "Pays-Bas",
+   "value_usd": 1527900894.128
+  },
+  {
+   "country": "Royaume-Uni",
+   "value_usd": 1402918573.227
+  },
+  {
+   "country": "Corée du Sud",
+   "value_usd": 1243041589
+  },
+  {
+   "country": "Pologne",
+   "value_usd": 1237634311
+  },
+  {
+   "country": "Belgique",
+   "value_usd": 1000293375.459
+  },
+  {
+   "country": "Australie",
+   "value_usd": 677621527.723
+  }
+ ]
+}

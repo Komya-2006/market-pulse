@@ -21,7 +21,7 @@
   "fx": "BCE (EUR/USD → XOF)"
  },
  "cote_divoire": {
-  "name": "Côte d'Ivoire",
+  "name": "Côte d’Ivoire",
   "port": "Abidjan",
   "currency": "FCFA (XOF)",
   "duty": 0.1,

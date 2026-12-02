@@ -1,0 +1,55 @@
+{
+ "product": "coton",
+ "year": 2024,
+ "source": "UN Comtrade (API publique) - principaux importateurs suivis, liste non exhaustive",
+ "ranking": [
+  {
+   "country": "Chine",
+   "value_usd": 5314161292
+  },
+  {
+   "country": "Turquie",
+   "value_usd": 1524913244
+  },
+  {
+   "country": "Inde",
+   "value_usd": 989059295.448
+  },
+  {
+   "country": "Indonésie",
+   "value_usd": 811283270
+  },
+  {
+   "country": "Pakistan",
+   "value_usd": 743924860.369
+  },
+  {
+   "country": "Malaisie",
+   "value_usd": 301335307.905
+  },
+  {
+   "country": "Égypte",
+   "value_usd": 271226741.704
+  },
+  {
+   "country": "Thaïlande",
+   "value_usd": 186615099.575
+  },
+  {
+   "country": "Mexique",
+   "value_usd": 176767482
+  },
+  {
+   "country": "Corée du Sud",
+   "value_usd": 136524101
+  },
+  {
+   "country": "Japon",
+   "value_usd": 64214164.498
+  },
+  {
+   "country": "Portugal",
+   "value_usd": 56552979.642
+  }
+ ]
+}

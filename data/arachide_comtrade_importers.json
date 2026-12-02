@@ -1,0 +1,55 @@
+{
+ "product": "arachide",
+ "year": 2024,
+ "source": "UN Comtrade (API publique) - principaux importateurs suivis, liste non exhaustive",
+ "ranking": [
+  {
+   "country": "Chine",
+   "value_usd": 712665761
+  },
+  {
+   "country": "Pays-Bas",
+   "value_usd": 623691978.942
+  },
+  {
+   "country": "Indonésie",
+   "value_usd": 418921391
+  },
+  {
+   "country": "Mexique",
+   "value_usd": 266242769
+  },
+  {
+   "country": "Allemagne",
+   "value_usd": 263006200.717
+  },
+  {
+   "country": "Royaume-Uni",
+   "value_usd": 206475465.539
+  },
+  {
+   "country": "Canada",
+   "value_usd": 179174718.992
+  },
+  {
+   "country": "Pologne",
+   "value_usd": 154588058
+  },
+  {
+   "country": "Espagne",
+   "value_usd": 113745155.3
+  },
+  {
+   "country": "Italie",
+   "value_usd": 94161530.09
+  },
+  {
+   "country": "Malaisie",
+   "value_usd": 83558708.336
+  },
+  {
+   "country": "Japon",
+   "value_usd": 62800712.569
+  }
+ ]
+}
