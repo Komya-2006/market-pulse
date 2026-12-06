@@ -1,105 +1,80 @@
 {
- "type": "backtest_walk_forward",
- "description": "Rejeu mensuel du moteur sur les 24 derniers mois : a chaque date, seules les donnees passees sont utilisees, la prevision a 3 mois est comparee au realise.",
- "generated": "2026-12-07",
+ "type": "backtest_walk_forward_moteur_v2",
+ "description": "Rejeu mensuel sur les 24 derniers mois, horizon 3 mois. Paramètres choisis par grille de 16 combinaisons ; confiance recalibrée par facteur k ; dispersion laissée naturelle (couverture P10-P90 déjà 88,8 %).",
+ "params": {
+  "prior_eq": 0.4,
+  "L_momentum": 1.8,
+  "L_vol": 0.3,
+  "L_anomaly": 0.5,
+  "L_vol_int": 0.6,
+  "min_history": 36
+ },
+ "k_confiance": 0.3,
+ "dispersion": 1,
  "aggregate": {
   "mois_testes": 231,
-  "appels": 35,
-  "abstentions": 196,
-  "precision_appels": 60,
+  "appels": 126,
+  "precision_appels": 54.8,
   "precision_naive_momentum": 52.8,
-  "brier": 0.254,
+  "brier": 0.252,
   "brier_reference_aveugle": 0.25,
-  "fenetre": "24 derniers mois disponibles par serie, horizon 3 mois, min 36 mois d historique"
+  "couverture_p10_p90": 88.8
  },
  "per_product": {
   "riz": {
-   "mois_testes": 21,
-   "appels": 6,
-   "abstentions": 15,
-   "precision_appels": 66.7,
-   "precision_naive_momentum": 61.9,
-   "brier": 0.239
+   "calls": 16,
+   "hits": 10,
+   "precision": 62.5
   },
   "cacao": {
-   "mois_testes": 21,
-   "appels": 17,
-   "abstentions": 4,
-   "precision_appels": 58.8,
-   "precision_naive_momentum": 61.9,
-   "brier": 0.265
+   "calls": 19,
+   "hits": 12,
+   "precision": 63.2
   },
   "cafe": {
-   "mois_testes": 21,
-   "appels": 7,
-   "abstentions": 14,
-   "precision_appels": 57.1,
-   "precision_naive_momentum": 38.1,
-   "brier": 0.289
+   "calls": 15,
+   "hits": 6,
+   "precision": 40
   },
   "coton": {
-   "mois_testes": 21,
-   "appels": 2,
-   "abstentions": 19,
-   "precision_appels": 100,
-   "precision_naive_momentum": 52.4,
-   "brier": 0.228
+   "calls": 4,
+   "hits": 3,
+   "precision": 75
   },
   "ble": {
-   "mois_testes": 21,
-   "appels": 2,
-   "abstentions": 19,
-   "precision_appels": 50,
-   "precision_naive_momentum": 76.2,
-   "brier": 0.233
+   "calls": 6,
+   "hits": 3,
+   "precision": 50
   },
   "sucre": {
-   "mois_testes": 21,
-   "appels": 0,
-   "abstentions": 21,
-   "precision_appels": null,
-   "precision_naive_momentum": 76.2,
-   "brier": 0.23
+   "calls": 6,
+   "hits": 4,
+   "precision": 66.7
   },
   "huile_palme": {
-   "mois_testes": 21,
-   "appels": 1,
-   "abstentions": 20,
-   "precision_appels": 0,
-   "precision_naive_momentum": 38.1,
-   "brier": 0.289
+   "calls": 7,
+   "hits": 1,
+   "precision": 14.3
   },
   "huile_soja": {
-   "mois_testes": 21,
-   "appels": 0,
-   "abstentions": 21,
-   "precision_appels": null,
-   "precision_naive_momentum": 57.1,
-   "brier": 0.245
+   "calls": 0,
+   "hits": 0,
+   "precision": null
   },
   "poulet": {
-   "mois_testes": 21,
-   "appels": 0,
-   "abstentions": 21,
-   "precision_appels": null,
-   "precision_naive_momentum": 28.6,
-   "brier": 0.252
+   "calls": 0,
+   "hits": 0,
+   "precision": null
   },
   "arachide": {
-   "mois_testes": 21,
-   "appels": 0,
-   "abstentions": 21,
-   "precision_appels": null,
-   "precision_naive_momentum": 47.6,
-   "brier": 0.257
+   "calls": 0,
+   "hits": 0,
+   "precision": null
   },
   "soja": {
-   "mois_testes": 21,
-   "appels": 0,
-   "abstentions": 21,
-   "precision_appels": null,
-   "precision_naive_momentum": 42.9,
-   "brier": 0.261
+   "calls": 4,
+   "hits": 1,
+   "precision": 25
   }
  }
 }

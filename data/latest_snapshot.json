@@ -5,7 +5,7 @@
   "riz": {
    "label": "Riz (Thai 5 %)",
    "unit": "USD / tonne",
-   "score": 58.4,
+   "score": 62.6,
    "last_month": "2026-10",
    "last_price": 489,
    "var_1m_pct": 1.45,
@@ -41,7 +41,7 @@
   "ble": {
    "label": "Blé (US HRW)",
    "unit": "USD / tonne",
-   "score": 81.9,
+   "score": 86.1,
    "last_month": "2026-09",
    "last_price": 246.85,
    "var_1m_pct": 3.78,
@@ -50,7 +50,7 @@
   "sucre": {
    "label": "Sucre brut (n°11 monde)",
    "unit": "USD / tonne",
-   "score": 72,
+   "score": 76.2,
    "last_month": "2026-09",
    "last_price": 395.29,
    "var_1m_pct": 6.56,
@@ -59,7 +59,7 @@
   "huile_palme": {
    "label": "Huile de palme",
    "unit": "USD / tonne",
-   "score": 39.7,
+   "score": 43.9,
    "last_month": "2026-09",
    "last_price": 1133.13,
    "var_1m_pct": 0.14,
@@ -68,7 +68,7 @@
   "huile_soja": {
    "label": "Huile de soja",
    "unit": "USD / tonne",
-   "score": 50.5,
+   "score": 54.8,
    "last_month": "2026-09",
    "last_price": 1596.49,
    "var_1m_pct": 1.23,
@@ -77,10 +77,10 @@
   "poulet": {
    "label": "Poulet congelé",
    "unit": "USD / kg",
-   "score": 59.9,
+   "score": 64.1,
    "last_month": "2026-09",
    "last_price": 1.63,
-   "var_1m_pct": -1.02,
+   "var_1m_pct": -1.03,
    "var_3m_pct": -2.35
   },
   "arachide": {
