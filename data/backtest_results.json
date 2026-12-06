@@ -1,0 +1,105 @@
+{
+ "type": "backtest_walk_forward",
+ "description": "Rejeu mensuel du moteur sur les 24 derniers mois : a chaque date, seules les donnees passees sont utilisees, la prevision a 3 mois est comparee au realise.",
+ "generated": "2026-12-07",
+ "aggregate": {
+  "mois_testes": 231,
+  "appels": 35,
+  "abstentions": 196,
+  "precision_appels": 60,
+  "precision_naive_momentum": 52.8,
+  "brier": 0.254,
+  "brier_reference_aveugle": 0.25,
+  "fenetre": "24 derniers mois disponibles par serie, horizon 3 mois, min 36 mois d historique"
+ },
+ "per_product": {
+  "riz": {
+   "mois_testes": 21,
+   "appels": 6,
+   "abstentions": 15,
+   "precision_appels": 66.7,
+   "precision_naive_momentum": 61.9,
+   "brier": 0.239
+  },
+  "cacao": {
+   "mois_testes": 21,
+   "appels": 17,
+   "abstentions": 4,
+   "precision_appels": 58.8,
+   "precision_naive_momentum": 61.9,
+   "brier": 0.265
+  },
+  "cafe": {
+   "mois_testes": 21,
+   "appels": 7,
+   "abstentions": 14,
+   "precision_appels": 57.1,
+   "precision_naive_momentum": 38.1,
+   "brier": 0.289
+  },
+  "coton": {
+   "mois_testes": 21,
+   "appels": 2,
+   "abstentions": 19,
+   "precision_appels": 100,
+   "precision_naive_momentum": 52.4,
+   "brier": 0.228
+  },
+  "ble": {
+   "mois_testes": 21,
+   "appels": 2,
+   "abstentions": 19,
+   "precision_appels": 50,
+   "precision_naive_momentum": 76.2,
+   "brier": 0.233
+  },
+  "sucre": {
+   "mois_testes": 21,
+   "appels": 0,
+   "abstentions": 21,
+   "precision_appels": null,
+   "precision_naive_momentum": 76.2,
+   "brier": 0.23
+  },
+  "huile_palme": {
+   "mois_testes": 21,
+   "appels": 1,
+   "abstentions": 20,
+   "precision_appels": 0,
+   "precision_naive_momentum": 38.1,
+   "brier": 0.289
+  },
+  "huile_soja": {
+   "mois_testes": 21,
+   "appels": 0,
+   "abstentions": 21,
+   "precision_appels": null,
+   "precision_naive_momentum": 57.1,
+   "brier": 0.245
+  },
+  "poulet": {
+   "mois_testes": 21,
+   "appels": 0,
+   "abstentions": 21,
+   "precision_appels": null,
+   "precision_naive_momentum": 28.6,
+   "brier": 0.252
+  },
+  "arachide": {
+   "mois_testes": 21,
+   "appels": 0,
+   "abstentions": 21,
+   "precision_appels": null,
+   "precision_naive_momentum": 47.6,
+   "brier": 0.257
+  },
+  "soja": {
+   "mois_testes": 21,
+   "appels": 0,
+   "abstentions": 21,
+   "precision_appels": null,
+   "precision_naive_momentum": 42.9,
+   "brier": 0.261
+  }
+ }
+}
