@@ -1,0 +1,105 @@
+{
+ "purpose": "Reference snapshot for the weekly SIRA watch task (compare with fresh data each Monday)",
+ "generated": "2026-12-07",
+ "products": {
+  "riz": {
+   "label": "Riz (Thai 5 %)",
+   "unit": "USD / tonne",
+   "score": 58.4,
+   "last_month": "2026-10",
+   "last_price": 489,
+   "var_1m_pct": 1.45,
+   "var_3m_pct": 4.71
+  },
+  "cacao": {
+   "label": "Cacao",
+   "unit": "USD / kg",
+   "score": 49.2,
+   "last_month": "2026-10",
+   "last_price": 5.75,
+   "var_1m_pct": -2.87,
+   "var_3m_pct": 2.5
+  },
+  "cafe": {
+   "label": "Café Arabica",
+   "unit": "USD / kg",
+   "score": 32.4,
+   "last_month": "2026-10",
+   "last_price": 7.4,
+   "var_1m_pct": 1.93,
+   "var_3m_pct": -6.45
+  },
+  "coton": {
+   "label": "Coton (A Index)",
+   "unit": "USD / kg",
+   "score": 72.7,
+   "last_month": "2026-10",
+   "last_price": 2,
+   "var_1m_pct": -4.76,
+   "var_3m_pct": 2.04
+  },
+  "ble": {
+   "label": "Blé (US HRW)",
+   "unit": "USD / tonne",
+   "score": 81.9,
+   "last_month": "2026-09",
+   "last_price": 246.85,
+   "var_1m_pct": 3.78,
+   "var_3m_pct": 23.64
+  },
+  "sucre": {
+   "label": "Sucre brut (n°11 monde)",
+   "unit": "USD / tonne",
+   "score": 72,
+   "last_month": "2026-09",
+   "last_price": 395.29,
+   "var_1m_pct": 6.56,
+   "var_3m_pct": 28.92
+  },
+  "huile_palme": {
+   "label": "Huile de palme",
+   "unit": "USD / tonne",
+   "score": 39.7,
+   "last_month": "2026-09",
+   "last_price": 1133.13,
+   "var_1m_pct": 0.14,
+   "var_3m_pct": 2.21
+  },
+  "huile_soja": {
+   "label": "Huile de soja",
+   "unit": "USD / tonne",
+   "score": 50.5,
+   "last_month": "2026-09",
+   "last_price": 1596.49,
+   "var_1m_pct": 1.23,
+   "var_3m_pct": 0.96
+  },
+  "poulet": {
+   "label": "Poulet congelé",
+   "unit": "USD / kg",
+   "score": 59.9,
+   "last_month": "2026-09",
+   "last_price": 1.63,
+   "var_1m_pct": -1.02,
+   "var_3m_pct": -2.35
+  },
+  "arachide": {
+   "label": "Arachide (coques)",
+   "unit": "USD / tonne",
+   "score": 30.8,
+   "last_month": "2026-09",
+   "last_price": 2523.67,
+   "var_1m_pct": 0,
+   "var_3m_pct": 0.42
+  },
+  "soja": {
+   "label": "Soja",
+   "unit": "USD / tonne",
+   "score": 71,
+   "last_month": "2026-09",
+   "last_price": 481.72,
+   "var_1m_pct": 7.28,
+   "var_3m_pct": 16.21
+  }
+ }
+}
