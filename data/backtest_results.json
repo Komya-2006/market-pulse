@@ -1,6 +1,5 @@
 {
  "type": "backtest_walk_forward_moteur_v2",
- "description": "Rejeu mensuel sur les 24 derniers mois, horizon 3 mois. Paramètres choisis par grille de 16 combinaisons ; confiance recalibrée par facteur k ; dispersion laissée naturelle (couverture P10-P90 déjà 88,8 %).",
  "params": {
   "prior_eq": 0.4,
   "L_momentum": 1.8,
@@ -9,7 +8,7 @@
   "L_vol_int": 0.6,
   "min_history": 36
  },
- "k_confiance": 0.3,
+ "k_confiance": 0.5,
  "dispersion": 1,
  "aggregate": {
   "mois_testes": 231,
@@ -20,61 +19,5 @@
   "brier_reference_aveugle": 0.25,
   "couverture_p10_p90": 88.8
  },
- "per_product": {
-  "riz": {
-   "calls": 16,
-   "hits": 10,
-   "precision": 62.5
-  },
-  "cacao": {
-   "calls": 19,
-   "hits": 12,
-   "precision": 63.2
-  },
-  "cafe": {
-   "calls": 15,
-   "hits": 6,
-   "precision": 40
-  },
-  "coton": {
-   "calls": 4,
-   "hits": 3,
-   "precision": 75
-  },
-  "ble": {
-   "calls": 6,
-   "hits": 3,
-   "precision": 50
-  },
-  "sucre": {
-   "calls": 6,
-   "hits": 4,
-   "precision": 66.7
-  },
-  "huile_palme": {
-   "calls": 7,
-   "hits": 1,
-   "precision": 14.3
-  },
-  "huile_soja": {
-   "calls": 0,
-   "hits": 0,
-   "precision": null
-  },
-  "poulet": {
-   "calls": 0,
-   "hits": 0,
-   "precision": null
-  },
-  "arachide": {
-   "calls": 0,
-   "hits": 0,
-   "precision": null
-  },
-  "soja": {
-   "calls": 4,
-   "hits": 1,
-   "precision": 25
-  }
- }
+ "note": "Statuts affichés derives des scores (seuils 40/70) depuis v9 pour coherence badges/scores."
 }

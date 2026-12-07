@@ -7,5 +7,5 @@
   "L_vol_int": 0.6,
   "min_history": 36
  },
- "k_confiance": 0.3
+ "k_confiance": 0.5
 }

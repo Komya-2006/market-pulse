@@ -50,7 +50,7 @@
   "sucre": {
    "label": "Sucre brut (n°11 monde)",
    "unit": "USD / tonne",
-   "score": 76.2,
+   "score": 76.3,
    "last_month": "2026-09",
    "last_price": 395.29,
    "var_1m_pct": 6.56,
@@ -84,7 +84,7 @@
    "var_3m_pct": -2.35
   },
   "arachide": {
-   "label": "Arachide (coques)",
+   "label": "Arachide (coques décortiquées)",
    "unit": "USD / tonne",
    "score": 30.8,
    "last_month": "2026-09",
