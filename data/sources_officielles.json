@@ -1,0 +1,24 @@
+{
+ "taxes_benin": {
+  "source": "Guide pratique des droits et taxes perçus au cordon douanier, Douanes du Bénin, septembre 2018",
+  "url": "https://douanes.gouv.bj/storage/2020/10/brochure-douane2-mobile.pdf",
+  "taux": {
+   "PCS_UEMOA": 0.008,
+   "PC_CEADEAO": 0.005,
+   "PS_UA": 0.002,
+   "RS": 0.01,
+   "RAU": 0.005,
+   "AIB": 0.01,
+   "TVA_recuperable": 0.18,
+   "redevance_informatique": "10 000 FCFA/déclaration"
+  }
+ },
+ "thc_dakar": {
+  "source": "Arrêté portant homologation des tarifs de manutention (DP World Dakar)",
+  "url": "https://www.dpworld.com/dakar/-/media/project/dpwg/dpwg-tenant/africa/dakar/media-files/tariffs/dpw-dakar-landside-tariff.pdf",
+  "taux": {
+   "import_produits_de_base_fcfa_teu": 87000,
+   "import_produits_standards_fcfa_teu": 133500
+  }
+ }
+}
