@@ -1,6 +1,6 @@
 {
  "purpose": "Reference snapshot for the weekly SIRA watch task (compare with fresh data each Monday)",
- "generated": "2026-12-07",
+ "generated": "2026-12-14",
  "products": {
   "riz": {
    "label": "Riz (Thai 5 %)",
@@ -80,7 +80,7 @@
    "score": 64.1,
    "last_month": "2026-09",
    "last_price": 1.63,
-   "var_1m_pct": -1.03,
+   "var_1m_pct": -1.02,
    "var_3m_pct": -2.35
   },
   "arachide": {
